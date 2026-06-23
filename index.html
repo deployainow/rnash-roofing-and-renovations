@@ -51,7 +51,7 @@
         margin: 0;
         font-family: "Inter", sans-serif;
         background:
-          radial-gradient(circle at top, rgba(201, 168, 76, 0.14), transparent 32%),
+          radial-gradient(circle at 50% 110%, rgba(201, 168, 76, 0.12), transparent 34%),
           linear-gradient(180deg, #111111 0%, #0a0a0a 25%, #0a0a0a 100%);
         color: var(--white);
         line-height: 1.6;
@@ -130,32 +130,63 @@
       }
 
       .hero {
-        padding: 2.75rem 0 4.75rem;
+        position: relative;
+        padding: 1.5rem 0 3.5rem;
         text-align: center;
+        background:
+          linear-gradient(180deg, #0a0a0a 0%, #0a0a0a 55%, rgba(10, 10, 10, 0.96) 100%);
+      }
+
+      .hero-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        gap: 2.5rem;
+        align-items: center;
+        min-height: calc(100vh - 120px);
+      }
+
+      .hero-brand {
+        display: flex;
+        justify-content: center;
+      }
+
+      .hero-logo-wrap {
+        width: min(100%, 540px);
+        padding: 0;
+        background: #0a0a0a;
       }
 
       .hero-logo {
-        width: min(100%, 580px);
-        margin: 0 auto 1.5rem;
+        width: 100%;
+        margin: 0;
       }
 
       .hero-copy {
-        width: min(100%, 800px);
-        margin: 0 auto;
+        width: 100%;
+        max-width: 680px;
+        text-align: left;
       }
 
       .hero-copy p {
-        width: min(100%, 640px);
-        margin: 1.35rem auto 0;
+        width: 100%;
+        margin: 1rem 0 0;
         font-size: 1.05rem;
+      }
+
+      .hero-copy .eyebrow {
+        margin-bottom: 0.8rem;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(2.9rem, 5.7vw, 5.8rem);
       }
 
       .hero-actions {
         display: flex;
         flex-wrap: wrap;
-        justify-content: center;
+        justify-content: flex-start;
         gap: 1rem;
-        margin-top: 2rem;
+        margin-top: 1.6rem;
       }
 
       .button {
@@ -194,7 +225,7 @@
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 1rem;
-        margin-top: 2.4rem;
+        margin-top: 1.8rem;
       }
 
       .panel {
@@ -398,6 +429,7 @@
       }
 
       @media (max-width: 920px) {
+        .hero-inner,
         .hero-strip,
         .lead-grid,
         .contact-grid,
@@ -424,8 +456,33 @@
         }
 
         .hero {
-          padding-top: 1.5rem;
-          padding-bottom: 4rem;
+          padding-top: 1.2rem;
+          padding-bottom: 3.2rem;
+        }
+
+        .hero-inner {
+          min-height: auto;
+          gap: 1.5rem;
+        }
+
+        .hero-brand {
+          justify-content: center;
+        }
+
+        .hero-logo-wrap {
+          width: min(100%, 410px);
+        }
+
+        .hero-copy {
+          text-align: center;
+        }
+
+        .hero-copy p {
+          font-size: 1rem;
+        }
+
+        .hero-actions {
+          justify-content: center;
         }
 
         .button {
@@ -457,31 +514,37 @@
     <div class="site-shell">
       <header class="hero">
         <div class="container">
-          <img class="hero-logo" src="logo.png" alt="R.Nash Roofing & Renovations logo" />
-          <div class="hero-copy">
-            <p class="eyebrow">Yorkshire Roofing & Home Improvement</p>
-            <h1>Trusted Roofing & Renovation Specialists</h1>
-            <p>
-              R.Nash Roofing & Renovations delivers dependable roofing, renovation, and property maintenance work
-              across Yorkshire, with a professional standard from first quote to final finish.
-            </p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#contact">Get a Free Quote</a>
-              <a class="button button-secondary" href="tel:07305091409">Call 07305 091409</a>
+          <div class="hero-inner">
+            <div class="hero-brand">
+              <div class="hero-logo-wrap">
+                <img class="hero-logo" src="logo.png" alt="R.Nash Roofing & Renovations logo" />
+              </div>
             </div>
-            <div class="hero-strip">
-              <article class="panel-soft">
-                <strong>Roofing First</strong>
-                <p>Built to prioritise roofing and renovation enquiries while still covering wider property maintenance needs.</p>
-              </article>
-              <article class="panel-soft">
-                <strong>Clear Service</strong>
-                <p>Professional communication, tidy workmanship, and honest advice without overcomplicating the job.</p>
-              </article>
-              <article class="panel-soft">
-                <strong>Local Focus</strong>
-                <p>Designed for Yorkshire homeowners who want reliable work and a finish that feels properly looked after.</p>
-              </article>
+            <div class="hero-copy">
+              <p class="eyebrow">Yorkshire Roofing & Home Improvement</p>
+              <h1>Trusted Roofing & Renovation Specialists</h1>
+              <p>
+                R.Nash Roofing & Renovations delivers dependable roofing, renovation, and property maintenance work
+                across Yorkshire, with a professional standard from first quote to final finish.
+              </p>
+              <div class="hero-actions">
+                <a class="button button-primary" href="#contact">Get a Free Quote</a>
+                <a class="button button-secondary" href="tel:07305091409">Call 07305 091409</a>
+              </div>
+              <div class="hero-strip">
+                <article class="panel-soft">
+                  <strong>Roofing First</strong>
+                  <p>Built to prioritise roofing and renovation enquiries while still covering wider property maintenance needs.</p>
+                </article>
+                <article class="panel-soft">
+                  <strong>Clear Service</strong>
+                  <p>Professional communication, tidy workmanship, and honest advice without overcomplicating the job.</p>
+                </article>
+                <article class="panel-soft">
+                  <strong>Local Focus</strong>
+                  <p>Designed for Yorkshire homeowners who want reliable work and a finish that feels properly looked after.</p>
+                </article>
+              </div>
             </div>
           </div>
         </div>
